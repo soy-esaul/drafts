@@ -26,9 +26,36 @@ For any $j = n + 2 k$ with $k\in \mathbb Z$ and every $t>0$, we have
 \begin{align*}
     \mathbb P ( S_n = j ) &= \mathbb P \left(\frac{S_n - n}2 = k \right) = \frac{e^{-tk}}{2\pi}\int_{-\pi}^\pi e^{-iuk} \mathbb E[ e^{(t+iu)\frac{s_n-n}{2}} ] \d u \\
     &= \frac{1}{2\pi} \int_{-\pi}^\pi e^{-(t+iu)\left( k - \frac n2 \right)} m_n\left(\frac{t+iu}{2}\right) \mathrm d u\intertext{taking $v=(u +it)/2$ and $k = (j-n)/2$}
-    &= \frac1\pi \int_{-\frac\pi2}^{\frac\pi2} e^{-(t+iv)j}m_n(t+iv) \d v.
+    \mathbb P ( S_n = j ) &= \frac1\pi \int_{-\frac\pi2}^{\frac\pi2} e^{-(t+iv)j}m_n(t+iv) \d v.
 \end{align*}
 So that, if $x \in (\mu,1)$, we have 
+\begin{align}
+    \mathbb P ( S_n \ge n x ) &= \sum_{j= \lceil nx \rceil}^n \frac1\pi \int_{-\frac\pi2}^{\frac\pi2} e^{-(t+iv)j}m_n(t+iv) \d v = \frac1\pi \int_{-\frac\pi2}^{\frac\pi2} \sum_{j = \lceil nx \rceil}^\infty e^{-(t+iv)j} m_n(t+iv) \d v \notag \\
+    &= \frac{m_n(t)}\pi \int_{-\frac\pi2}^{\frac\pi2} \frac{e^{-(t+iv)\lceil nx \rceil}}{1-e^{-(t+iv)}} \frac{m_n(t+iv)}{m_n(t)} \d v \notag \\
+    &= \frac{m_n(t)}{\pi} \left( \int_{-\delta}^{\delta} \frac{e^{-(t+iv)\lceil nx \rceil}}{1-e^{-(t+iv)}} \frac{m_n(t+iv)}{m_n(t)} \d v + \int_{[-\delta,\delta]^c} \frac{e^{-(t+iv)\lceil nx \rceil}}{1-e^{-(t+iv)}} \frac{m_n(t+iv)}{m_n(t)} \d v  \right),\label{eq:local_global}
+\end{align}
+where the complement is taken with respecto to the set $[-\pi/2, \pi/2]$ and $\delta \in (0, \pi/2)$ will be choosen later.
+
+From now on, we must fix $t \equiv t_x \coloneqq \arg\max_{t>0} \left( xt - \Lambda(t) \right)$, which is the unique solution to \[ x = \Lambda'(t_x), \] and it exists since $\Lambda$ is strictly convex. The reason for such a choice comes from the fact that the exponential rate of $\mathbb P(S_n \ge n x)$ is indeed $\Lambda^*(x)\coloneqq \sup_{t>0} (xt - \Lambda(t))$, by the known \gls{ldp} for the \gls{erw} (see eg. \cite{franchini2023large}).
+
+For $w\in \mathbb C$, define \[\Lambda_n(w) \coloneqq \log m_n(w),\] and \begin{equation}
+    M(\delta) \coloneqq \inf_{v \in [-\delta,\delta]^c }  \frac{\Lambda_n(t_x) - \Re [\Lambda_n(t_x+iv)] }{n} > 0.
+\end{equation}
+With this we have, for the second integral in \cref{eq:local_global},
+\begin{align}
+    \left\lvert \int_{[-\delta,\delta]^c} \frac{e^{-(t_x+iv)\lceil nx \rceil}}{1-e^{-(t_x+iv)}} \frac{m_n(t_x+iv)}{m_n(t_x)} \d v\right\rvert &\le \int_{[-\delta,\delta]^c} \frac{e^{-t_x\lceil nx \rceil + \Re[\Lambda_n(t_x+iv)] - \Lambda_n(t_x)}  }{\sqrt{ 2e^{-t_x} \cosh(t_x) } } \d v \notag\\
+    %&\le  \int_{[-\delta,\delta]^c} \frac{ e^{-n \left( t_x \frac{\lceil nx \rceil }{n} + M(\delta) \right)} }{\sqrt{ 2e^{-t_x} \cosh(t_x) } } \d u \\
+    &\le \frac{ e^{-n \left( t_x \frac{\lceil nx \rceil }{n} + M(\delta) \right)} }{\sqrt{ 2e^{-t_x} \cosh(t_x) } }\left( \pi - 2\delta \right) = o(e^{-nK(x,\delta)}),\label{eq:negligible}
+\end{align}
+with $K(x,\delta) \coloneqq t_x (x+1)+ M(\delta)$. 
+
+Now, for the first part of \cref{eq:local_global}:
+\begin{align*}
+    m_n(t_x)\int_{-\delta}^\delta \frac{e^{-(t_x +iv)\lceil nx \rceil}}{1 - e^{-(t_x + iv)}} \frac{m_n(t_x+iv)}{m_n(t_x)} \d v &= e^{-t_x(\lceil nx \rceil - nx )  -n \left( x t_x - \Lambda(t_x) \right)} \int_{-\delta}^\delta \frac{e^{-n \left( i\frac{v\lceil nx \rceil}{n} + \Lambda(t_x) - \Lambda(t_x+iv) \right)}}{1-e^{-(t_x + iv)}} \frac{m_n(t_x+iv)}{\phi^n(t_x+iv)} \d v\\
+    &= e^{-t_x\{nx\}-n\Lambda^*(x) } 
+\end{align*}
+
+\subsection*{Previous approach}
 \begin{align}
     \mathbb P( S_n \ge nx ) &= \sum_{j=\lceil nx \rceil}^n \frac{e^{-tj}}{\pi}\int_{-\frac\pi2}^{\frac\pi2} e^{-ivj} m_n(t+iv) \mathrm d v = \sum_{j= \lceil nx \rceil}^\infty \frac{e^{-tj}}{\pi}\int_{-\frac\pi2}^{\frac\pi2} e^{-ivj} m_n(t+iv) \mathrm d v \notag \\
     &= \frac1{\pi} \int_{-\frac\pi2}^{\frac\pi2} \frac{ e^{-(t+iv)\lceil nx \rceil} }{1 - e^{-(t+iv)}}m_n(t+iv) \mathrm d v \notag \\
@@ -63,10 +90,20 @@ The term $I_2$ can be bounded as follows:
 Together with the convergence for $I_1$, this implies that as $n\to \infty$ \[ \int_{-\frac\pi2}^\frac\pi2 \frac{e^{-n\varphi(u)} }{1-e^{-(t_x + iv)}}\d v = \sqrt{\frac{2\pi}{n\Lambda^{''}(t_x)}}\frac{\left(1 + o(1)\right)}{1 - e^{-t_x}}.\]
 
 
-Now, we need to deal with the second integral in \cref{eq:integral}. 
+Now, we need to deal with the second integral in \cref{eq:integral}. To make this term negligible with respecto to our main contribution, we would need 
+\begin{align*}
+    o(1) = \sqrt{n}\int_{-\frac\pi2}^{\frac\pi2} \frac{e^{-n\varphi(v)}}{1-e^{-(t_x+iv)}}r_n(t_x+iv)\mathrm d v &= \int_{-\sqrt{n}\frac{\pi}2}^{\sqrt{n}\frac{\pi}2} \frac{e^{-n\varphi\left( \frac{v}{\sqrt{n}} \right)}}{1 - e^{- \left( t_x + i \frac{v}{\sqrt{n}} \right)}} r_n \left( t_x + i\frac{v}{\sqrt{n}} \right)\d v 
+\end{align*}
+which would be satisfied if, for some $\delta>0$, 
+\begin{enumerate}
+    \item $r_n(t+iv)$ grows at most subexponentially in $[-\pi/2, \pi/2]\setminus[-\delta, \delta]$.
+    \item $\sup_{\lvert v\rvert \le \delta} \lvert r_n(t+iv)\rvert \xrightarrow[n\to\infty]{\phantom{hola}} 0$ uniformly in $[-\delta, \delta]$.
+\end{enumerate}
 
 \begin{align*}
-    \int_{-\frac\pi2}^{\frac\pi2} \frac{e^{-n\varphi(v)}}{1-e^{-(t+iv)}}r_n(t+iv)\mathrm d v
+    z_0 &= \frac{ k(\sinh(w)) }{\sinh^{-1/a}(w)},\\
+    z_{\pm i} &= z_0 + \frac{ k(\pm i) }{\sinh^{-1/a}(w)},\\
+    w &= t + iv.
 \end{align*}
 
 \printbibliography
