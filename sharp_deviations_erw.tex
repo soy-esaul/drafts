@@ -1,5 +1,5 @@
 \documentclass{amsart}
-\usepackage{mathtools}
+\usepackage{mathtools,amsthm}
 \usepackage{glossaries-extra}
 \usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
 \usepackage{xcolor}
@@ -12,6 +12,8 @@
 
 \newacronym{erw}{ERW}{Elephant Random Walk}
 \newacronym{ldp}{LDP}{Large Deviation Principle}
+
+\newtheorem{lemma}{Lemma}
 
 \usepackage{biblatex}
 \bibliography{references}
@@ -39,21 +41,45 @@ where the complement is taken with respecto to the set $[-\pi/2, \pi/2]$ and $\d
 From now on, we must fix $t \equiv t_x \coloneqq \arg\max_{t>0} \left( xt - \Lambda(t) \right)$, which is the unique solution to \[ x = \Lambda'(t_x), \] and it exists since $\Lambda$ is strictly convex. The reason for such a choice comes from the fact that the exponential rate of $\mathbb P(S_n \ge n x)$ is indeed $\Lambda^*(x)\coloneqq \sup_{t>0} (xt - \Lambda(t))$, by the known \gls{ldp} for the \gls{erw} (see eg. \cite{franchini2023large}).
 
 For $w\in \mathbb C$, define \[\Lambda_n(w) \coloneqq \log m_n(w),\] and \begin{equation}
-    M(\delta) \coloneqq \inf_{v \in [-\delta,\delta]^c }  \frac{\Lambda_n(t_x) - \Re [\Lambda_n(t_x+iv)] }{n} > 0.
+    M(\delta) \coloneqq \inf_{n\in \mathbb N} \frac{\inf_{v \in [-\delta,\delta]^c }  \Lambda_n(t_x) - \Re [\Lambda_n(t_x+iv)]}{n}  > 0.
 \end{equation}
 With this we have, for the second integral in \cref{eq:local_global},
 \begin{align}
     \left\lvert \int_{[-\delta,\delta]^c} \frac{e^{-(t_x+iv)\lceil nx \rceil}}{1-e^{-(t_x+iv)}} \frac{m_n(t_x+iv)}{m_n(t_x)} \d v\right\rvert &\le \int_{[-\delta,\delta]^c} \frac{e^{-t_x\lceil nx \rceil + \Re[\Lambda_n(t_x+iv)] - \Lambda_n(t_x)}  }{\sqrt{ 2e^{-t_x} \cosh(t_x) } } \d v \notag\\
     %&\le  \int_{[-\delta,\delta]^c} \frac{ e^{-n \left( t_x \frac{\lceil nx \rceil }{n} + M(\delta) \right)} }{\sqrt{ 2e^{-t_x} \cosh(t_x) } } \d u \\
-    &\le \frac{ e^{-n \left( t_x \frac{\lceil nx \rceil }{n} + M(\delta) \right)} }{\sqrt{ 2e^{-t_x} \cosh(t_x) } }\left( \pi - 2\delta \right) = o(e^{-nK(x,\delta)}),\label{eq:negligible}
+    &\le \frac{ e^{ -t_x \lceil nx \rceil - M(\delta) } }{\sqrt{ 2e^{-t_x} \cosh(t_x) } }\left( \pi - 2\delta \right).\label{eq:negligible}
 \end{align}
-with $K(x,\delta) \coloneqq t_x (x+1)+ M(\delta)$. 
+This implies, then
+\begin{align*}
+    \left\lvert  \frac{m_n(t_x)}{\pi} \int_{[-\delta,\delta]^c} \frac{e^{-(t_x+iv)\lceil nx \rceil}}{1-e^{-(t_x+iv)}} \frac{m_n(t_x+iv)}{m_n(t_x)} \d v\right\rvert & \le \frac{ e^{-M(\delta)} }{\sqrt{ 2e^{-t_x} \cosh(t_x) } }\frac{\left( \pi - 2\delta \right)}{\pi}\mathbb E \left[ e^{ - t_x (\lceil nx \rceil  - S_n ) } \right] \\ &\eqqcolon K(\delta,x) \mathbb E \left[ e^{ - t_x (\lceil nx \rceil  - S_n ) } \right].
+\end{align*}
 
 Now, for the first part of \cref{eq:local_global}:
+\begin{align}
+    \int_{-\delta}^\delta \frac{e^{-(t_x +iv)\lceil nx \rceil}}{1 - e^{-(t_x + iv)}} m_n(t_x+iv) \d v &= e^{-t_x(\lceil nx \rceil - nx )  -n \left( x t_x - \Lambda(t_x) \right)} \int_{-\delta}^\delta \frac{e^{-n \left( i\frac{v\lceil nx \rceil}{n} + \Lambda(t_x) - \Lambda(t_x+iv) \right)}}{1-e^{-(t_x + iv)}} \frac{m_n(t_x+iv)}{\phi^n(t_x+iv)} \d v \notag \\
+    &= e^{-t_x\{nx\}-n\Lambda^*(x) } \left( \int_{-\delta}^{\delta} \frac{e^{-n \varphi \left( v \right) }}{1-e^{-(t_x + iv) }} \d v  + \int_{-\delta}^\delta \frac{ e^{-n\varphi(v)} r_n(t_x + iv) }{1-e^{-(t_x+iv)}} \d v \right). \label{eq:joli_et_moche}
+\end{align}
+where \[\Lambda(z) \coloneqq \log \phi(z), \qquad \varphi(v) \coloneqq iv \frac{\lceil nx\rceil}{n} - \Lambda(t+iv) + \Lambda(t), \] and \[ r_n(t+iv) \coloneqq \frac{m_n(t+iv)}{\phi^n(t+iv)} - 1. \]
+
+For the first integral, choose $\delta$ small enough so that
 \begin{align*}
-    m_n(t_x)\int_{-\delta}^\delta \frac{e^{-(t_x +iv)\lceil nx \rceil}}{1 - e^{-(t_x + iv)}} \frac{m_n(t_x+iv)}{m_n(t_x)} \d v &= e^{-t_x(\lceil nx \rceil - nx )  -n \left( x t_x - \Lambda(t_x) \right)} \int_{-\delta}^\delta \frac{e^{-n \left( i\frac{v\lceil nx \rceil}{n} + \Lambda(t_x) - \Lambda(t_x+iv) \right)}}{1-e^{-(t_x + iv)}} \frac{m_n(t_x+iv)}{\phi^n(t_x+iv)} \d v\\
-    &= e^{-t_x\{nx\}-n\Lambda^*(x) } 
+    \int_{-\delta}^\delta \frac{e^{-n ( ivx - \Lambda(t_x+iv ) + \Lambda(t_x) )}}{1-e^{-(t_x + iv)}}\mathrm d v &= \frac{1}{\sqrt{n}}\int_{-\delta\sqrt{n}}^{\delta\sqrt{n}} \frac{e^{-n ( i \frac{u}{\sqrt{n}}x - \Lambda(t_x+i\frac{u}{\sqrt{n}} ) + \Lambda(t_x) )}}{1-e^{-(t_x +i\frac{v}{\sqrt{n}})}}\mathrm d u. \intertext{A Taylor expansion of $\Lambda$ around $t_x$ yields}
+    \int_{-\delta}^\delta \frac{e^{-n ( ivx - \Lambda(t_x+iv ) + \Lambda(t_x) )}}{1-e^{-(t_x + iv)}}\mathrm d v  &= \frac{1}{\sqrt{n}}\int_{-\delta\sqrt{n}}^{\delta\sqrt{n}} \frac{e^{-n \left(\frac{u^2}{2n}\Lambda''(t_x) + \frac1n\eta\left(\frac{u}{\sqrt{n}}\right) \right)}}{1-e^{-(t_x + i\frac{u}{\sqrt{n}})}}  \mathrm d u = \frac{1}{\sqrt{n}} \int_{-\delta\sqrt{n}}^{\delta\sqrt{n}} \frac{e^{-\frac{u^2}{2}\Lambda''(t_x) + \eta\left(\frac u{\sqrt{n}}\right) }}{1-e^{-(t_x + i \frac{u}{\sqrt{n}})}} \mathrm d u, \intertext{where, by hypothesis, $\eta\left( \frac{u}{\sqrt{n}} \right)\to 0$ as $n\to\infty$.}
 \end{align*}
+Notice that \[  \left\lvert\int_{-\delta\sqrt{n}}^{\delta\sqrt{n}} \frac{e^{-\frac{u^2}{2}\Lambda''(t_x) + \eta\left(\frac u{\sqrt{n}}\right) }}{1-e^{-(t_x + i \frac{u}{\sqrt{n}})}}\mathrm d u \right\rvert \le \int_{-\infty}^{\infty} \frac{e^{-\frac{u^2}{2}\Lambda^{''}(t_x) + \xi}}{\sqrt{2e^{-t_x}\cosh t_x}} \d u < \infty,\]
+where \[\xi \coloneqq \sup\left\{ \lvert\eta(u/\sqrt n)\rvert :   n\in \mathbb N, u \in [-\epsilon\sqrt{n}, \epsilon\sqrt{n}]  \right\} = \sup\left\{ \lvert\eta(u)\rvert : u \in [ -\delta, \delta] \right\} < \infty, \] which is finite since $\eta$ is the difference between two continuous functions in $[-\pi/2,\pi/2].$ The Dominated Convergence Theorem then yields \[ \lim_{n\to\infty} \sqrt{n} I_1 = \frac{1}{1-e^{-t_x}}\sqrt{ \frac{2\pi}{\Lambda^{''}(t_x)} }.  \]
+
+\begin{lemma}
+    Let $t>0$, $v \in [-\pi/2,-\delta]\cup[\delta,\pi/2]$, for some $\delta >0$, and $m_n(t+iv) \coloneqq \mathbb E \left[ e^{(t+iv)S_n} \right]$ be the moment generating function of the \gls{erw}, then there exists $\varepsilon = \varepsilon(a,\delta)$ such that \[ 0<\varepsilon<1 \] and  \[ \lvert m_n(t+iv)\lvert \le m_n(t)\varepsilon^n .\]
+\end{lemma}
+\begin{proof}
+    Write 
+    \begin{align*}
+        \lvert m_n(t+iv)\rvert &= \sqrt{ \left(\sum_{j=-n}^n e^{tj}\cos(jv)\mathbb P(S_n = j)\right)^2 + \left( \sum_{j=-n}^n e^{tj}\sin(jv)\mathbb P(S_n = j) \right)^2 }\\
+        &= \sqrt{ \sum_{j=-n}^n e^{2tj}\mathbb P(S_n=j)^2 + \sum_{j\neq \ell} e^{t(j+\ell)}\mathbb P(S_n = j)\mathbb P(S_n = \ell) \cos((j+\ell)v)  }\\
+        &= \sqrt{ m_n(t)^2 + \sum_{j \neq \ell} e^{t(j+\ell)}\mathbb P(S_n=j)\mathbb P(S_n=\ell)( \cos( (j +\ell)v ) -1 ) }
+    \end{align*}
+\end{proof}
 
 \subsection*{Previous approach}
 \begin{align}
