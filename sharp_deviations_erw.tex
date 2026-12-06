@@ -41,8 +41,9 @@ where the complement is taken with respecto to the set $[-\pi/2, \pi/2]$ and $\d
 From now on, we must fix $t \equiv t_x \coloneqq \arg\max_{t>0} \left( xt - \Lambda(t) \right)$, which is the unique solution to \[ x = \Lambda'(t_x), \] and it exists since $\Lambda$ is strictly convex. The reason for such a choice comes from the fact that the exponential rate of $\mathbb P(S_n \ge n x)$ is indeed $\Lambda^*(x)\coloneqq \sup_{t>0} (xt - \Lambda(t))$, by the known \gls{ldp} for the \gls{erw} (see eg. \cite{franchini2023large}).
 
 For $w\in \mathbb C$, define \[\Lambda_n(w) \coloneqq \log m_n(w),\] and \begin{equation}
-    M(\delta) \coloneqq \inf_{n\in \mathbb N} \frac{\inf_{v \in [-\delta,\delta]^c }  \Lambda_n(t_x) - \Re [\Lambda_n(t_x+iv)]}{n}  > 0.
+    M(\delta) \coloneqq \inf_{n\in \mathbb N} \frac{\inf_{v \in [-\delta,\delta]^c }  \Lambda_n(t_x) - \Re [\Lambda_n(t_x+iv)]}{n}  > 0,
 \end{equation}
+which is positive due to \cref{lemma:exponential_growth}
 With this we have, for the second integral in \cref{eq:local_global},
 \begin{align}
     \left\lvert \int_{[-\delta,\delta]^c} \frac{e^{-(t_x+iv)\lceil nx \rceil}}{1-e^{-(t_x+iv)}} \frac{m_n(t_x+iv)}{m_n(t_x)} \d v\right\rvert &\le \int_{[-\delta,\delta]^c} \frac{e^{-t_x\lceil nx \rceil + \Re[\Lambda_n(t_x+iv)] - \Lambda_n(t_x)}  }{\sqrt{ 2e^{-t_x} \cosh(t_x) } } \d v \notag\\
@@ -69,7 +70,7 @@ For the first integral, choose $\delta$ small enough so that
 Notice that \[  \left\lvert\int_{-\delta\sqrt{n}}^{\delta\sqrt{n}} \frac{e^{-\frac{u^2}{2}\Lambda''(t_x) + \eta\left(\frac u{\sqrt{n}}\right) }}{1-e^{-(t_x + i \frac{u}{\sqrt{n}})}}\mathrm d u \right\rvert \le \int_{-\infty}^{\infty} \frac{e^{-\frac{u^2}{2}\Lambda^{''}(t_x) + \xi}}{\sqrt{2e^{-t_x}\cosh t_x}} \d u < \infty,\]
 where \[\xi \coloneqq \sup\left\{ \lvert\eta(u/\sqrt n)\rvert :   n\in \mathbb N, u \in [-\epsilon\sqrt{n}, \epsilon\sqrt{n}]  \right\} = \sup\left\{ \lvert\eta(u)\rvert : u \in [ -\delta, \delta] \right\} < \infty, \] which is finite since $\eta$ is the difference between two continuous functions in $[-\pi/2,\pi/2].$ The Dominated Convergence Theorem then yields \[ \lim_{n\to\infty} \sqrt{n} I_1 = \frac{1}{1-e^{-t_x}}\sqrt{ \frac{2\pi}{\Lambda^{''}(t_x)} }.  \]
 
-\begin{lemma}
+\begin{lemma} \label{lemma:exponential_growth}
     Let $t>0$, $v \in [-\pi/2,-\delta]\cup[\delta,\pi/2]$, for some $\delta >0$, and $m_n(t+iv) \coloneqq \mathbb E \left[ e^{(t+iv)S_n} \right]$ be the moment generating function of the \gls{erw}, then there exists $\varepsilon = \varepsilon(a,\delta)$ such that \[ 0<\varepsilon<1 \] and  \[ \lvert m_n(t+iv)\lvert \le m_n(t)\varepsilon^n .\]
 \end{lemma}
 \begin{proof}
@@ -77,7 +78,8 @@ where \[\xi \coloneqq \sup\left\{ \lvert\eta(u/\sqrt n)\rvert :   n\in \mathbb N
     \begin{align*}
         \lvert m_n(t+iv)\rvert &= \sqrt{ \left(\sum_{j=-n}^n e^{tj}\cos(jv)\mathbb P(S_n = j)\right)^2 + \left( \sum_{j=-n}^n e^{tj}\sin(jv)\mathbb P(S_n = j) \right)^2 }\\
         &= \sqrt{ \sum_{j=-n}^n e^{2tj}\mathbb P(S_n=j)^2 + \sum_{j\neq \ell} e^{t(j+\ell)}\mathbb P(S_n = j)\mathbb P(S_n = \ell) \cos((j+\ell)v)  }\\
-        &= \sqrt{ m_n(t)^2 + \sum_{j \neq \ell} e^{t(j+\ell)}\mathbb P(S_n=j)\mathbb P(S_n=\ell)( \cos( (j +\ell)v ) -1 ) }
+        &= \sqrt{ m_n(t)^2 + \sum_{j \neq \ell} e^{t(j+\ell)}\mathbb P(S_n=j)\mathbb P(S_n=\ell)( \cos( (j +\ell)v ) -1 ) }\\
+        &= m_n(t)\sqrt{1 + \frac{ \sum_{j \neq \ell} e^{t(j+\ell)}\mathbb P(S_n=j)\mathbb P(S_n=\ell)( \cos( (j +\ell)v ) -1 ) }{m_n^2(t)}} \le m_n(t)\varepsilon^n
     \end{align*}
 \end{proof}
 
