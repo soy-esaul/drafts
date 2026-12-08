@@ -70,7 +70,11 @@ For the first integral in \cref{eq:joli_et_moche}, choose $\delta$ small enough 
 Notice that \[  \left\lvert\int_{-\delta\sqrt{n}}^{\delta\sqrt{n}} \frac{e^{-\frac{u^2}{2}\Lambda''(t_x) + \eta\left(\frac u{\sqrt{n}}\right) }}{1-e^{-(t_x + i \frac{u}{\sqrt{n}})}}\mathrm d u \right\rvert \le \int_{-\infty}^{\infty} \frac{e^{-\frac{u^2}{2}\Lambda^{''}(t_x) + \xi}}{\sqrt{2e^{-t_x}\cosh t_x}} \d u < \infty,\]
 where \[\xi \coloneqq \sup\left\{ \lvert\eta(u/\sqrt n)\rvert :   n\in \mathbb N, u \in [-\epsilon\sqrt{n}, \epsilon\sqrt{n}]  \right\} = \sup\left\{ \lvert\eta(u)\rvert : u \in [ -\delta, \delta] \right\} < \infty, \] which is finite since $\eta$ is the difference between two continuous functions in $[-\pi/2,\pi/2].$ The Dominated Convergence Theorem then yields \[ \lim_{n\to\infty} \sqrt{n} I_1 = \frac{1}{1-e^{-t_x}}\sqrt{ \frac{2\pi}{\Lambda^{''}(t_x)} }.  \]
 
-Finally, to deal the second integral in \cref{eq:joli_et_moche}, we will choose $\delta$ small enough such that $\lvert r_n(t+iv)\rvert \to 0$ faster than $\sqrt{n}$. 
+Finally, to deal the second integral in \cref{eq:joli_et_moche}, we choose $\delta$ small enough such that $\lvert r_n(t_x+iv)\rvert \to 0$ for all $\lvert v \rvert \le \delta$ and $\sup_{\lvert v \rvert \le \delta} \lvert r_n(t+iv)\rvert \le K$ for some $K>0$ not depending on $v$. So that,
+\begin{align*}
+    \left\lvert \int_{-\delta}^\delta \frac{e^{-n \varphi(v)}}{1-e^{-(t_x + iv)}} r_n(t_x + iv) \d v \right\rvert &\le K\int_{-\delta}^\delta \frac{ e^{-n (\Lambda(t_x) - \Re\Lambda(t_x+iv))} }{ \sqrt{2e^{-t_x}\cosh(t_x)} } \d v.
+\end{align*}
+Thus, by the Dominated Convergence Theorem and the fact that $\lvert v \rvert \le \delta$, we have that \[ \int_{-\delta}^\delta \frac{e^{-n \varphi(v)}}{1-e^{-(t_x + iv)}} r_n(t_x + iv) \\d v = o(1). \]
 
 \begin{lemma} \label{lemma:exponential_growth}
     Let $t>0$, $v \in [-\pi/2,-\delta]\cup[\delta,\pi/2]$, for some $\delta >0$, and $m_n(t+iv) \coloneqq \mathbb E \left[ e^{(t+iv)S_n} \right]$ be the moment generating function of the \gls{erw}, then there exists $\varepsilon = \varepsilon(a,\delta)$ such that \[ 0<\varepsilon<1 \] and  \[ \lvert m_n(t+iv)\lvert \le m_n(t)\varepsilon^n .\]
@@ -84,6 +88,31 @@ Finally, to deal the second integral in \cref{eq:joli_et_moche}, we will choose 
         &= m_n(t)\sqrt{1 + \frac{ \sum_{j \neq \ell} e^{t(j+\ell)}\mathbb P(S_n=j)\mathbb P(S_n=\ell)( \cos( (j - \ell)v ) -1 ) }{m_n^2(t)}} \le m_n(t)\varepsilon^n
     \end{align*}
 \end{proof}
+
+\begin{lemma} \label{lemma:complex_approximation}
+    For every $a \in [-1,1]$, and every $t>0$, there exist $\delta > 0,$ and $0 < K < \infty$ such that if $|v|\le \delta$, then
+    \begin{align*}
+        \left\lvert m_n(t+iv) - \phi^n(t+iv) \right\rvert \to 0, \intertext{and}
+        \sup_{\lvert v\rvert \le \delta } \lvert m_n(t+iv) - \phi^n(t+iv) \rvert < %K\left\lvert 1 - z \frac{\sinh^{-\frac1a}(w)}{k(\sinh(t+iv))} \right\rvert^{-1-a}.
+    \end{align*}
+\end{lemma}
+\begin{proof}
+
+    \begin{align*}
+        m_n(t) &= [z^n] \sinh^\frac1a(x)A(k^{-1}(k(\sinh(t)) - z \sinh^{-\frac1a}(t))),\\
+        \phi^n (t) &= [z^n] \frac{1}{ 1- \frac{z}{\phi(t)} }.\\
+        m_n(t) - \phi^n(t) &= [z^n] \left( \sinh^\frac1a(x)A\left(k^{-1}(k(\sinh(t)) - z \sinh^{-\frac1a}(t))\right) - \frac{1}{ 1- \frac{z}{\phi(t)} } \right).
+    \end{align*}
+    Since \[ (k(z))^{-\frac1a} = z \left( {}_2 F_1\left[ \frac12, -\frac1{2a}; 1 - \frac1{2a}; - z^2 \right] \right) \]
+\end{proof}
+
+\printbibliography
+
+\section*{Computations}
+
+
+
+\end{document}
 
 \subsection*{Previous approach}
 \begin{align}
@@ -135,11 +164,3 @@ which would be satisfied if, for some $\delta>0$,
     z_{\pm i} &= z_0 + \frac{ k(\pm i) }{\sinh^{-1/a}(w)},\\
     w &= t + iv.
 \end{align*}
-
-\printbibliography
-
-\section*{Computations}
-
-
-
-\end{document}
