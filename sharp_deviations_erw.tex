@@ -1,6 +1,7 @@
 \documentclass{amsart}
 \usepackage{mathtools,amsthm}
 \usepackage{glossaries-extra}
+\usepackage{mathrsfs}
 \usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
 \usepackage{xcolor}
 
@@ -90,20 +91,63 @@ Thus, by the Dominated Convergence Theorem and the fact that $\lvert v \rvert \l
 \end{proof}
 
 \begin{lemma} \label{lemma:complex_approximation}
-    For every $a \in [-1,1]$, and every $t>0$, there exist $\delta > 0,$ and $0 < K < \infty$ such that if $|v|\le \delta$, then
+    For every $a \in [-1,0)$, and every $t>0$, there exist $\delta > 0,$ and $0 < K < \infty$ depending on $t$ and $a$ such that if $|v|\le \delta$, then
     \begin{align*}
-        \left\lvert m_n(t+iv) - \phi^n(t+iv) \right\rvert \to 0, \intertext{and}
-        \sup_{\lvert v\rvert \le \delta } \lvert m_n(t+iv) - \phi^n(t+iv) \rvert < %K\left\lvert 1 - z \frac{\sinh^{-\frac1a}(w)}{k(\sinh(t+iv))} \right\rvert^{-1-a}.
+        %\left\lvert m_n(t+iv) - \phi^n(t+iv) \right\rvert \to 0, \intertext{and}
+        \lvert m_n(t+iv) - \phi^n(t+iv) \rvert < K\lvert\phi(t+iv)\rvert^n%K\left\lvert 1 - z \frac{\sinh^{-\frac1a}(w)}{k(\sinh(t+iv))} \right\rvert^{-1-a}.
     \end{align*}
 \end{lemma}
 \begin{proof}
-
+    For $n\ge 1$, and $\lvert v\rvert \le \delta$ with $\delta$ small enough,
     \begin{align*}
-        m_n(t) &= [z^n] \sinh^\frac1a(x)A(k^{-1}(k(\sinh(t)) - z \sinh^{-\frac1a}(t))),\\
-        \phi^n (t) &= [z^n] \frac{1}{ 1- \frac{z}{\phi(t)} }.\\
-        m_n(t) - \phi^n(t) &= [z^n] \left( \sinh^\frac1a(x)A\left(k^{-1}(k(\sinh(t)) - z \sinh^{-\frac1a}(t))\right) - \frac{1}{ 1- \frac{z}{\phi(t)} } \right).
+        m_n(t+iv) &= [z^{n-1}] \sinh^\frac1a(t+iv)A\left(k^{-1}(k(\sinh(t+iv)) - z \sinh^{-\frac1a}(t+iv))\right),\\
+        \phi^n (t+iv) &= [z^n] \frac{1}{ 1- z\phi(t+iv) }.\\
+        m_{n+1}(t+iv) - \phi^{n+1}(t+iv) &= [z^n] \left( \sinh^\frac1a(t+iv)A\left(k^{-1}(k(\sinh(t+iv)) - z \sinh^{-\frac1a}(t+iv))\right) - \phi(t+iv)\frac{1}{ 1- z\phi(t+iv) } \right).
     \end{align*}
-    Since \[ (k(z))^{-\frac1a} = z \left( {}_2 F_1\left[ \frac12, -\frac1{2a}; 1 - \frac1{2a}; - z^2 \right] \right) \]
+    The function \[ (k(z))^{-a} = z \left( {}_2 F_1\left[ \frac12, -\frac1{2a}; 1 - \frac1{2a}; - z^2 \right] \right)^{-a}\] is analytic at 0, with $(k(0))^{-a}=0, \partial_z (k(z))^{-a}\rvert_{z=0}=1$. Then $k^{-1}$ has a series expansion around 0 of the form \[ k^{-1}(z) = \sum_{n=1}^\infty c_n z^{-a(2n-1)}. \] So that, as $\lvert z \rvert\to 0$, \begin{align*}
+        A(k^{-1}( z )) &= \left( k^{-1}(z) \right)^{\frac1a} \left( (2q - 1)k^{-1}(z) + \sqrt{ \left( k^{-1}(z) \right)^2 + 1 } \right) \\ 
+        &= ( z^{-a} + c_1z^{-3a} )^{\frac1a} \left( (2q-1)(z^{-a} + c_1z^{-3a} ) + \sqrt{ (z^{-a} + c_1z^{-3a} )^2 + 1 } \right) + o\left( \lvert z\rvert^{-5a} \right).
+    \end{align*}
+    Let $s \coloneqq k(\sinh(t+iv)) - z \sinh^{-\frac1a}(t+iv)$, and write, for $z\to 1/\phi(t+iv)$, 
+    \begin{align*}
+        A(k^{-1}(s)) - \frac{1}{s} &= \left(s^{-1} + \frac{c_1}{a} s^{-1-2a} \right)\left( (2q-1)(s^{-a} + c_1s^{-3a}) + 1 + \frac12  s^{-2a} + o(\lvert s\rvert^{-3a}) \right) - s^{-1} + o\left( \lvert s\rvert^{-4a} \right)\\
+        &= (2q-1) s^{-1-a} + \left( \frac{c_1}{a} + \frac12\right) s^{-1-2a} + o\left( \lvert s\rvert^{-1-2a} \right).
+    \end{align*}
+    Thus, as $z \to 1/\phi(t+iv)$, write $w=t+iv$ and
+    \begin{align*}
+         L_a(w,z) - \phi(w)\frac{1}{ 1- z\phi(w) } =   \frac{(2q-1)\sinh^{\frac1a}(w)}{(k(\sinh(w)) - z \sinh^{-\frac1a}(w))^{1+a}} + \frac{ \left(\frac{c_1}{a} + \frac12\right) \sinh^{\frac1a}(w) }{ (k(\sinh(w)) - z \sinh^{-\frac1a}(w))^{1+2a} } + o\left(\lvert s\rvert^{-1-3a} \right).
+    \end{align*}
+    For $q=1/2$, the dominating factor is of order $-1-2a$ and it is bounded at $z=1/\phi(w)$ for $a\in(-1,-1/2]$. If $q\neq 1/2$, the dominating factor is of order $-1-a$ and it is not bounded for any $a\in(-1,0)$. However, it remains integrable. In any case, the function \[ \left( k(\sinh(w)) - z \sinh^{-\frac1a}(w) \right)^{1+a}\left( L_a(w,z) - \phi(w) \frac{1}{1-z\phi(w)} \right) \] is bounded at $z = 1/\phi(w)$. Furthermore, it is bounded in the whole circle $\{ \lvert z \rvert = 1/\lvert\phi(w)\rvert \}$, since this is the radius of convergence of $L_a(w,z)$ and $1/\phi(w)$ is the only closest singularity (for small $\delta$ and $\lvert v \rvert \le \delta$). Thus, for every fixed $(a,t)\in(-1,0)\times \mathbb R^+$, and $\lvert v\rvert \le \delta$, define (where always $w=t+iv$)
+    \begin{align*}
+        H(v,z) \coloneqq %\sup_{\lvert z \rvert = \lvert\phi(w)\rvert} 
+        \left\lvert k(\sinh(w)) - z \sinh^{-\frac1a}(w) \right\rvert^{1+a}\left\lvert L_a(w,z) - \phi(w) \frac{1}{1-z\phi(w)} \right\rvert.% < \infty.
+    \end{align*}
+    %Now, take $\delta$, so that $H([-\delta,\delta]) \subset \mathbb R^+$. Since $H$ is a composition of continuous functions on $v$, it is continuous and it follows that 
+    Away from $z=1/\phi(w)$, $H(v,\cdot)$ can be extended continuously and thus, it remains bounded, while in a neighborhood of $1/\phi(w)$, its leading factor is of constant order, according to the previous expansion. This shows that, for every fixed $v \in [-\delta, \delta]$,
+    \[ \sup_{\lvert z \rvert = 1/\lvert\phi(w)\rvert} H(v,z) < \infty. \]
+    Further, the function $(v,z)\mapsto H(v,z)$ is continuous in a domain $D\subset \mathbb C^2$ which guarantees \[ \mathscr H \coloneqq\sup_{\lvert v \rvert \le \delta} \sup_{\lvert z \rvert = 1/\lvert\phi(w)\rvert} H(v,z) < \infty. \]
+    This implies, in particular, that for all $v \in [-\delta,\delta]$ \[ \left\lvert L_a(w,z) - \frac{1}{1-z\phi(w)} \right\rvert \le \frac{\mathscr H}{\left\lvert k(\sinh(w)) - z \sinh^{-\frac1a}(w) \right\rvert^{1+a}}. \]
+
+    For any $r<1/\lvert\phi(w)\rvert$, let $C_r \coloneqq \{ \lvert z\rvert = r \}$ \begin{align*}
+        \lvert m_{n+1}(w) - \phi^{n+1}(w) \rvert &= \left\lvert[z^n]\left( L_a(w,z) - \phi(w)\frac{1}{1-z\phi(w)} \right)  \right\rvert= \frac1{2\pi} \left\lvert \int_{C_r} \frac{L_a(w,\omega) - \phi(w)\frac{1}{1-\omega \phi(w)}}{\omega^{n+1}} \d \omega \right\rvert  \\
+        &\le \frac{\mathscr H}{2\pi r^{n+1} } \int_{C_r} \frac{\lvert\d \omega\rvert}{\left\lvert k(\sinh(w)) - \omega \sinh^{-\frac1a}(w) \right\rvert^{1+a}}=\frac{\mathscr H}{2\pi r^{n+1}}\int_0^{2\pi} \frac{\d s}{ \left\lvert k(\sinh(w))-r\sinh^{-\frac1a}(w) e^{is} \right\rvert^{1+a}  }.
+        \end{align*}
+    To compute the last integral
+    \begin{align*}
+        \int_0^{2\pi} \frac{\d s}{ \left\lvert k(\sinh(w))-r\sinh^{-\frac1a}(w) e^{is} \right\rvert^{1+a}  } &= \frac{1}{\lvert k(\sinh(w)) \rvert^{1+a}}\int_0^{2\pi} \frac{\d s}{ \left( \left( 1-r\phi(w)e^{is}\right)\left(1-r\overline{\phi(w)}e^{-is}\right) \right)^{\frac{1+a}{2}} }\\
+        &= \frac{1}{\lvert k(\sinh(w)) \rvert^{1+a}}\int _0^{2\pi} \sum_{j=0}^\infty \binom{\frac{-1-a}{2}}{j} \left( -r\phi(w)e^{is} \right)^j \sum_{\ell=0}^\infty \binom{\frac{-1-a}{2}}{\ell} \left( -r\overline{\phi(w)}e^{-is} \right)^\ell \d s.
+        \intertext{The integral over $[0,2\pi]$ of $e^{is(\ell-j)}$ is zero unless $j=\ell$, so we keep only these terms, and get} 
+        \int_0^{2\pi} \frac{\d s}{ \left\lvert k(\sinh(w))-r\sinh^{-\frac1a}(w) e^{is} \right\rvert^{1+a}  } &= \frac{2\pi}{\lvert k(\sinh(w)) \rvert^{1+a}} {}_2F_1\left[ \frac{1+a}{2}, \frac{1+a}{2}; 1; r^2\lvert\phi(w)\rvert^2 \right].
+    \end{align*}
+    So, for every $r<1/\lvert\phi(w)\rvert$,
+    \begin{align*}
+        \lvert m_{n+1}(w)-\phi^{n+1}(w) \rvert &\le \frac{\mathscr H}{ \lvert k(\sinh(w)) \rvert^{1+a} r^{n+1} } {}_2F_1\left[\frac{1+a}{2}, \frac{1+a}{2}; 1; r^2\lvert\phi(w)\rvert^2  \right]
+    \end{align*}
+    and taking $r\to 1/\lvert \phi(w)\rvert$ yields
+    \begin{align*}
+        \lvert m_{n+1}(w)-\phi^{n+1}(w) \rvert &\le \frac{\mathscr H \lvert \phi(w) \rvert^{n+1}}{\lvert k(\sinh(w)) \rvert^{1+a}} {}_2F_1\left[ \frac{1+a}{2}, \frac{1+a}{2}; 1;1\right] = \frac{\mathscr H \lvert \phi(w) \rvert^{n+1}}{\lvert k(\sinh(w)) \rvert^{1+a}}  \frac{\Gamma(-a)}{\Gamma\left( \frac{1-a}{2} \right)^2}.\\ \intertext{To bound $\lvert k(\sinh(w))\rvert$, choose $\delta_t$ such that, by continuity $\lvert k(\sinh(t)) - k(\sinh(w)) \rvert \le \frac12 k(\sinh(t))$ for $\lvert v\rvert \le \delta_t$, so that }
+        \lvert m_{n+1}(w)-\phi^{n+1}(w) \rvert&\le \frac{2^{1+a}\mathscr H }{k(\sinh(t))^{1+a}}\frac{\Gamma(-a)}{\Gamma\left( \frac{1-a}{2} \right)^2}\lvert \phi(w)\rvert^{n+1}.
+    \end{align*}
 \end{proof}
 
 \printbibliography
