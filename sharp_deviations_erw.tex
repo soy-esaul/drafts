@@ -155,7 +155,7 @@ Thus, by the Dominated Convergence Theorem and the fact that $\lvert v \rvert \l
 \section*{Computations}
 For fixed $(a,t) \in (-1,0)\times \mathbb R^+$, define:
 \begin{align*}
-    M : &\left[ -\frac\pi2, \frac\pi2 \right] \to \mathbb R^2,\\
+    M : &\left[ -\frac\pi2, \frac\pi2 \right] \to \mathbb R^+,\\
     v &\mapsto \left\lvert \frac{1}{\phi(t +iv)} \right\rvert.
 \end{align*}
 In particular, $M(0) = 1/\phi(a;t) \eqqcolon \rho_a(t)$. Now
@@ -163,12 +163,16 @@ In particular, $M(0) = 1/\phi(a;t) \eqqcolon \rho_a(t)$. Now
     \frac{\mathrm d M^2(v)}{\mathrm d v} &= \frac{\mathrm d }{\mathrm d v} \left[ \frac{1}{\phi(t+iv)\overline{\phi(t+iv)}} \right] = 2 \Re\left( \frac{1}{\overline{\phi(t+iv)}} \frac{\mathrm d }{\mathrm d v}\left[\frac{1}{\phi(t+iv)}\right]  \right).
     \intertext{were, by definition}
     \frac{\mathrm d }{\mathrm d v}\left[\frac{1}{\phi(t+iv)}\right]&= \frac{\mathrm d }{\mathrm d v} \frac{-\frac1a\int_0^{t+iv} \sinh^{-1-\frac1a}(s) \d s}{\sinh^{-\frac1a}(t+iv)} = \frac{ -\frac ia\sinh^{-1-\frac2a(t+iv)} - \frac{i}{a^2} \sinh^{-1-\frac1a}(t+iv) \cosh(t+iv)\int_0^{t+iv}\sinh^{-1-\frac1a}(s) \mathrm d s }{\sinh^{-\frac2a}(t+iv)}\\
-    &= -\frac{i}{a}\frac{ 1 + \frac1a\sinh^{\frac1a}(t+iv)\cosh(t+iv)\int_0^{t+iv}\sinh^{-1-\frac1a}(s) \mathrm d s }{\sinh(t+iv)}.\\
+    &= -\frac{i}{a}\frac{ 1 + \frac1a\sinh^{\frac1a}(t+iv)\cosh(t+iv)\int_0^{t+iv}\sinh^{-1-\frac1a}(s) \mathrm d s }{\sinh(t+iv)}\\
+    &=i \left( \frac{-1}{a\sinh(t+iv)}+ \frac{\coth(t+iv)}{\phi(t+iv)} \right).\\
     \frac{1}{\overline{\phi(t+iv)}} &= \frac{-\frac1a\overline{\int_0^{t+iv} \sinh^{-1-\frac1a}(s) \d s}}{\overline{\sinh^{-\frac1a}(t+iv)}} = \frac{-\frac1a\int_0^{t-iv} \sinh^{-1-\frac1a}(s) \d s}{\sinh^{-\frac1a}(t-iv)} = \frac1{\phi(t-iv)}.
     \intertext{So that,}
-    0<\frac{\d M^2(v)}{\d v} &= 2 \Re \left( \frac{i}{a^2}\frac{k(\sinh(t-iv))\sinh^{-\frac1a}(t+iv)+\frac1a\cosh(t+iv)\lvert k(\sinh(t+iv))\rvert^2}{\sinh(t+iv)\left\lvert \sinh(t+iv)\right\rvert^\frac{2}{a}} \right) \\
-    &= -\frac{2}{a^2} \Im\left( \frac{k(\sinh(t-iv))\sinh^{-\frac1a}(t+iv)+\frac1a\cosh(t+iv)\lvert k(\sinh(t+iv))\rvert^2}{\sinh(t+iv)\left\lvert \sinh(t+iv)\right\rvert^\frac{2}{a}} \right),\intertext{if and only if}
-    0&>\Im\left( k(\sinh(t-iv))\sinh^{-1-\frac1a}(t+iv)+\frac1a\coth(t+iv)\lvert k(\sinh(t+iv))\rvert^2\right)
+    \frac{\d M^2(v)}{\d v} &= 2 \Re\left( i \left[ \frac{-1}{a \sinh(t+iv) \phi(t-iv)} + \frac{\coth(t+iv)}{\lvert \phi(t+iv) \rvert^2} \right] \right) = 2\Im\left( \frac{1}{a \sinh(t+iv) \phi(t-iv)} - \frac{\coth(t+iv)}{\lvert \phi(t+iv) \rvert^2} \right)\\
+    &=\frac{-2}{\lvert \sinh(t+iv) \rvert^2} \Re\left(\frac{\sinh(t-iv)}{-a \phi(t-iv)} + \frac{\cosh(t+iv)\sinh(t-iv)}{\lvert \phi(t+iv)\rvert^2} \right).
+    %&= \frac{-2}{\lvert \phi(t+iv)\rvert^2} \Im\left( \coth(t+iv) - \frac{\phi(t+iv)}{a\sinh(t+iv)} \right)\\ %2 \Re \left( \frac{i}{a^2}\frac{k(\sinh(t-iv))\sinh^{-\frac1a}(t+iv)+\frac1a\cosh(t+iv)\lvert k(\sinh(t+iv))\rvert^2}{\sinh(t+iv)\left\lvert \sinh(t+iv)\right\rvert^\frac{2}{a}} \right) \\
+   % &= -\frac{2}{a^2} \Im\left( \frac{k(\sinh(t-iv))\sinh^{-\frac1a}(t+iv)+\frac1a\cosh(t+iv)\lvert k(\sinh(t+iv))\rvert^2}{\sinh(t+iv)\left\lvert \sinh(t+iv)\right\rvert^\frac{2}{a}} \right),\intertext{if and only if}
+    %0&>\Im\left( k(\sinh(t-iv))\sinh^{-1-\frac1a}(t+iv)+\frac1a\coth(t+iv)\lvert k(\sinh(t+iv))\rvert^2\right)
+    %&=\frac{-2}{\lvert \phi(t+iv)\rvert^2} \left(  \coth(t+iv) - \frac{\phi(t+iv)}{a\sinh(t+iv)} - \coth(t-iv) + \frac{\phi(t-iv)}{a\sinh(t-iv)}   \right)
 \end{align*}
 
 
